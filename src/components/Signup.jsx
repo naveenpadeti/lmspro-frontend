@@ -52,8 +52,8 @@ const Signup = () => {
         try {
             console.log("Creating user with data:", user);
 
-            // First create the user account
-            const userResponse = await axios.post('http://localhost:8082/api/user/signup', user);
+            // 🌟 FIX 1: Changed to relative path '/api/user/signup' 🌟
+            const userResponse = await axios.post('/api/user/signup', user);
             console.log("User response:", userResponse.data);
 
             // If user is an author, add author details
@@ -69,8 +69,8 @@ const Signup = () => {
                 console.log("Creating author with payload:", authorPayload);
 
                 try {
-                    // Updated endpoint to match the controller
-                    const authorResponse = await axios.post('http://localhost:8082/api/author/register', authorPayload);
+                    // 🌟 FIX 2: Changed to relative path '/api/author/register' 🌟
+                    const authorResponse = await axios.post('/api/author/register', authorPayload);
                     console.log("Author created successfully:", authorResponse.data);
                 } catch (authorError) {
                     console.error("Full author error:", authorError);
